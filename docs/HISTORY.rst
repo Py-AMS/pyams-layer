@@ -1,6 +1,10 @@
 Changelog
 =========
 
+2.2.0
+-----
+ - removed skins with empty label from user's skins vocabulary
+
 2.1.1
 -----
  - replaced datetime.utcnow() with datetime.now(timezone.utc)
