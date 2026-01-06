@@ -38,8 +38,10 @@ class SkinsVocabulary(UtilityVocabulary):
         request = check_request()
         registry = request.registry
         translate = request.localizer.translate
-        utils = [(name, translate(util.label))
-                 for (name, util) in registry.getUtilitiesFor(self.interface)]
+        utils = [
+            (name, translate(util.label))
+            for (name, util) in registry.getUtilitiesFor(self.interface)
+        ]
         self._terms = dict((title, UtilityTerm(name, title)) for name, title in utils)
 
 
@@ -55,7 +57,9 @@ class UserSkinsVocabulary(UtilityVocabulary):
         request = check_request()
         registry = request.registry
         translate = request.localizer.translate
-        utils = [(name, translate(util.label))
-                 for (name, util) in registry.getUtilitiesFor(self.interface)
-                 if issubclass(util.layer, IPyAMSUserLayer)]
+        utils = [
+            (name, translate(util.label))
+            for (name, util) in registry.getUtilitiesFor(self.interface)
+            if util.label and issubclass(util.layer, IPyAMSUserLayer)
+        ]
         self._terms = dict((title, UtilityTerm(name, title)) for name, title in utils)

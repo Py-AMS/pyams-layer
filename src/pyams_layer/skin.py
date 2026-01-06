@@ -246,7 +246,7 @@ def apply_skin(request, skin):
         # Add the new skin.
         ifaces.append(skin.layer)
         directlyProvides(request, *ifaces)
-        LOGGER.debug("Applied skin {0!r} to request {1!r}".format(skin.label, request))
+        LOGGER.debug("Applied skin {0!r} to request {1!r}".format(skin.label or skin.layer, request))
 
     if isinstance(skin, str):
         skin = request.registry.queryUtility(ISkin, skin)
