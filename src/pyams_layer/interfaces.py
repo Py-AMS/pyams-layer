@@ -23,10 +23,13 @@ from zope.schema import Bool, Choice, TextLine
 
 from pyams_file.schema import FileField
 
-
 __docformat__ = 'restructuredtext'
 
 from pyams_layer import _
+
+
+SYSTEM_ADMIN_ROLE = 'system.Manager'
+'''System manager role ID; copied from PyAMS_security to avoid cyclic dependencies'''
 
 
 MANAGE_SKIN_PERMISSION = 'pyams.ManageSkin'
@@ -101,12 +104,12 @@ class ISkinnable(Interface):
 
     inherit_skin = Bool(title=_("Inherit parent skin?"),
                         description=_("Should we reuse parent skin?"),
-                        required=True,
+                        required=False,
                         default=False)
 
     override_skin = Bool(title=_("Don't inherit parent skin?"),
                          description=_("Should we override parent skin?"),
-                         required=True,
+                         required=False,
                          default=True)
 
     skin_parent = Attribute("Skin parent (local or inherited)")

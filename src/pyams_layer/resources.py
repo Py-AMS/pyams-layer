@@ -18,6 +18,7 @@ which are associated with skins.
 
 from datetime import datetime, timezone
 
+from fanstatic.core import UnknownResourceError
 from pyramid.interfaces import IRequest
 from zope.dublincore.interfaces import IZopeDublinCore
 from zope.interface import Interface

@@ -1,6 +1,10 @@
 Changelog
 =========
 
+3.0.0
+-----
+ - updated Python support for versions 3.9 to 3.15
+
 2.2.0
 -----
  - removed skins with empty label from user's skins vocabulary

@@ -15,13 +15,17 @@
 This module is used for Pyramid integration
 """
 
-from pyams_layer.interfaces import MANAGE_SKIN_PERMISSION
+import sys
+
+from pyams_layer.interfaces import MANAGE_SKIN_PERMISSION, SYSTEM_ADMIN_ROLE
 from pyams_layer.skin import UserSkinnableContentMixin, apply_skin, get_skin
-from pyams_security.interfaces.names import SYSTEM_ADMIN_ROLE
 from pyams_site.site import BaseSiteRoot
 
 
 __docformat__ = 'restructuredtext'
+
+
+TEST_MODE = sys.argv[-1].endswith('/test')
 
 
 def include_package(config):
@@ -35,10 +39,11 @@ def include_package(config):
     config.add_request_method(get_skin, 'get_skin')
 
     # upgrade admin role
-    config.upgrade_role(SYSTEM_ADMIN_ROLE,
-                        permissions={
-                            MANAGE_SKIN_PERMISSION
-                        })
+    if not TEST_MODE:
+        config.upgrade_role(SYSTEM_ADMIN_ROLE,
+                            permissions={
+                                MANAGE_SKIN_PERMISSION
+                            })
 
     # add skin support to site root
     if UserSkinnableContentMixin not in BaseSiteRoot.__bases__:

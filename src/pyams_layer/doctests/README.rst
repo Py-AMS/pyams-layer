@@ -12,7 +12,8 @@ request; a skin is a named utility which is referencing this interface, and whic
 "applied" on a context: when the context is traversed by the request, this interface is applied
 on the request, removing other layers interfaces which could have been applied previously.
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
     >>> config.registry.settings['zodbconn.uri'] = 'memory://'
 
@@ -29,8 +30,6 @@ on the request, removing other layers interfaces which could have been applied p
     >>> include_utils(config)
     >>> from pyams_site import includeme as include_site
     >>> include_site(config)
-    >>> from pyams_security import includeme as include_security
-    >>> include_security(config)
     >>> from pyams_layer import includeme as include_layer
     >>> include_layer(config)
 
@@ -205,7 +204,7 @@ the *custom_stylesheet* attribute allows to define a custom CSS file:
     True
     >>> subcontent.inherit_skin = True
 
-The *editor_stylesheet* attribute allows to define a custom stylesheet which will available in
+The *editor_stylesheet* attribute allows to define a custom stylesheet which will be available in
 HTML editor:
 
     >>> content.editor_stylesheet is None
